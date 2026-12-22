@@ -1,0 +1,60 @@
+/* Design: Sidebar — fixed profile on the left, content on the right */
+:root { --ink: #14213d; --muted: #6b7489; --line: #e6e8ee; --accent: #0f766e; --accent-soft: #e6f4f2; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #fff; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.ph { background: #fff4e0; color: #b45309; border-bottom: 1px dashed #b45309; padding: 0 3px; }
+html { scroll-behavior: smooth; }
+
+.layout { display: grid; grid-template-columns: 320px 1fr; min-height: 100vh; }
+.side { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: #f6f7f9; border-right: 1px solid var(--line); padding: 48px 32px; }
+.avatar { width: 76px; height: 76px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 1.4rem; margin-bottom: 20px; }
+.side h1 { font-size: 1.45rem; line-height: 1.25; margin: 0 0 6px; }
+.side .role { color: var(--accent); font-weight: 600; margin: 0 0 20px; font-size: .95rem; }
+.btn { display: block; text-align: center; background: var(--accent); color: #fff; font-weight: 700; padding: 11px 16px; border-radius: 10px; margin-bottom: 28px; }
+.btn:hover { text-decoration: none; filter: brightness(.92); }
+.side nav { border-top: 1px solid var(--line); margin-bottom: 28px; }
+.side nav a { display: block; color: var(--ink); font-weight: 600; font-size: .95rem; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.side nav a:hover { color: var(--accent); text-decoration: none; }
+.contacts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: .88rem; word-break: break-word; }
+.contacts .lbl { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+
+.content { padding: 64px 64px 48px; max-width: 860px; }
+section { margin-bottom: 56px; scroll-margin-top: 24px; }
+h2 { font-size: 1.45rem; margin: 0 0 20px; }
+h2::after { content: ""; display: block; width: 36px; height: 3px; background: var(--accent); border-radius: 2px; margin-top: 8px; }
+h3.sub { font-size: 1rem; margin: 28px 0 10px; }
+section > p { color: #3d4a63; margin: 0 0 14px; }
+.item { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.item:first-of-type { padding-top: 0; }
+.item h3 { font-size: 1.05rem; margin: 0; }
+.meta { color: var(--muted); font-size: .88rem; margin: 2px 0 8px; }
+.item p { margin: 0 0 8px; color: #3d4a63; }
+.item ul { margin: 0 0 10px; padding-left: 20px; color: #3d4a63; }
+.tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.tools span { font-size: .78rem; font-weight: 600; background: var(--accent-soft); color: var(--accent); padding: 3px 10px; border-radius: 99px; }
+dl.skills { display: grid; grid-template-columns: 200px 1fr; gap: 12px 20px; margin: 0; }
+dl.skills dt { font-weight: 700; }
+dl.skills dd { margin: 0; color: #3d4a63; }
+.certs { margin: 0; padding-left: 20px; color: #3d4a63; }
+.docs { display: grid; gap: 12px; }
+.doc-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.doc-row strong { display: block; }
+.doc-row span { color: var(--muted); font-size: .88rem; }
+.doc-links { display: flex; gap: 14px; flex: none; font-weight: 600; font-size: .92rem; }
+footer { color: var(--muted); font-size: .85rem; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .side { position: static; height: auto; padding: 28px 20px; }
+  .avatar { width: 56px; height: 56px; font-size: 1.1rem; margin-bottom: 14px; }
+  .side .btn { margin-bottom: 18px; }
+  .side nav { display: flex; flex-wrap: wrap; gap: 6px; border: 0; margin-bottom: 20px; }
+  .side nav a { border: 1px solid var(--line); border-radius: 99px; padding: 5px 12px; font-size: .85rem; background: #fff; }
+  .contacts { gap: 8px; }
+  .content { padding: 40px 24px; }
+  dl.skills { grid-template-columns: 1fr; gap: 0; }
+  dl.skills dd { margin-bottom: 12px; }
+  .doc-row { flex-direction: column; align-items: flex-start; }
+}
