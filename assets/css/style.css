@@ -172,3 +172,7 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: .88rem; text-alig
   html { scroll-behavior: auto; }
   .btn { transition: none; }
 }
+
+/* Profile photo inside the avatar */
+.avatar { overflow: hidden; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }

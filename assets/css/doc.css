@@ -36,7 +36,7 @@ a { color: inherit; text-decoration: none; }
 .cv-mono { width: 20mm; height: 20mm; border-radius: 5mm; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 17pt; font-weight: 800; margin-bottom: 5mm; }
 .cv-side h3 { font-size: 8.2pt; letter-spacing: .14em; text-transform: uppercase; color: #fff; margin: 5mm 0 2mm; padding-bottom: 1.5mm; border-bottom: 1px solid rgba(255,255,255,.18); }
 .cv-side ul { list-style: none; margin: 0; padding: 0; }
-.cv-side li { margin-bottom: 1.6mm; word-break: break-word; }
+.cv-side li { margin-bottom: 1.6mm; overflow-wrap: break-word; }
 .cv-side .label { display: block; font-size: 7.6pt; color: #9aa6bf; text-transform: uppercase; letter-spacing: .06em; }
 .cv-side .skill-group { margin-bottom: 2.4mm; }
 .cv-side .skill-group strong { display: block; color: #fff; font-size: 8.8pt; }
@@ -68,3 +68,8 @@ a { color: inherit; text-decoration: none; }
 .letter .sign { margin-top: 6mm; }
 .letter .sign .name { margin-top: 12mm; font-weight: 800; }
 .letter .enclosure { margin-top: 6mm; font-size: 9.4pt; color: var(--muted); }
+
+/* CV photo */
+.cv-mono { overflow: hidden; }
+.cv-mono img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cv-mono.has-photo { width: 30mm; height: 30mm; border-radius: 50%; border: 1mm solid rgba(255,255,255,.9); }
